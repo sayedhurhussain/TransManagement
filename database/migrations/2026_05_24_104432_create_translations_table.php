@@ -26,11 +26,9 @@ return new class extends Migration
 
             $table->timestamps();
 
-            $table->unique([
-                'translation_key_id',
-                'locale_id'
-            ]);
+            $table->unique(['translation_key_id', 'locale_id']);
 
+            $table->index(['locale_id', 'translation_key_id']);
             $table->index('locale_id');
 
             $table->fullText('content');

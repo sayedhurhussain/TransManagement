@@ -11,4 +11,9 @@ class Tag extends Model
     protected $fillable = [
         'name'
     ];
+
+    public function translationKeys()
+    {
+        return $this->belongsToMany(TranslationKey::class, 'translation_tag');
+    }
 }

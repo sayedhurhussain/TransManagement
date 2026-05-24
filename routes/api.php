@@ -35,15 +35,7 @@ Route::middleware('auth:sanctum')->group(function () {
         'update'
     ]);
 
-    Route::get('/translations/{translation}', [
-        TranslationController::class,
-        'show'
-    ]);
-
-    Route::get('/translations/search', [
-        TranslationController::class,
-        'search'
-    ]);
+    Route::get('/translations/search', [TranslationController::class, 'search']);
 
     Route::get('/export/{locale}', [
         TranslationController::class,
