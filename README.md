@@ -49,15 +49,13 @@ Design principles:
 
 ## 📦 Installation Guide
 
-
-## 📘 OpenAPI / Swagger Documentation
-
-This project includes interactive API documentation using Swagger (L5-Swagger).
-
-It provides:
-- Live API testing interface
-- Request/response schema
-- Authentication support (Sanctum Bearer Token)
-- Standard OpenAPI 3.0 specification
-
-### 🔗 Access Documentation
+```bash
+git clone <repo-url>
+cd TransManagement
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+php artisan translations:seed 100000
+php artisan test
