@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreTranslationRequest;
+use App\Http\Requests\UpdateTranslationRequest;
 use App\Services\TranslationService;
 use Illuminate\Http\Request;
 
@@ -14,13 +15,24 @@ class TranslationController extends Controller
 
     public function store(StoreTranslationRequest $request)
     {
-        $translation = $this->service->create($request->validated());
+        return response()->json(
+            $this->service->create($request->validated()),
+            201
+        );
+    }
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Translation created successfully',
-            'data' => $translation
-        ], 201);
+    public function update(UpdateTranslationRequest $request, int $id)
+    {
+        return response()->json(
+            $this->service->update($id, $request->validated())
+        );
+    }
+
+    public function show(int $id)
+    {
+        return response()->json(
+            $this->service->find($id)
+        );
     }
 
     public function search(Request $request)

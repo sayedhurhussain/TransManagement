@@ -17,6 +17,11 @@ class TranslationKey extends Model
 
     public function tags()
     {
-        return $this->belongsToMany(Tag::class);
+        return $this->belongsToMany(
+            Tag::class,
+            'translation_tags',
+            'translation_key_id',
+            'tag_id'
+        );
     }
 }

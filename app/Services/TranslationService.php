@@ -2,39 +2,36 @@
 
 namespace App\Services;
 
-use App\Models\Translation;
-use App\Repositories\TranslationRepositoryInterface;
+use App\Actions\CreateTranslationAction;
+use App\Actions\UpdateTranslationAction;
+use App\Actions\FindTranslationAction;
+use App\Actions\ExportTranslationsAction;
+use App\Queries\TranslationSearchQuery;
 
 class TranslationService
 {
-    public function __construct(
-        protected TranslationRepositoryInterface $repository
-    ) {}
-
-    public function create(array $data): Translation
+    public function create(array $data)
     {
-        return $this->repository->create($data);
+        return app(CreateTranslationAction::class)->execute($data);
+    }
+
+    public function update(int $id, array $data)
+    {
+        return app(UpdateTranslationAction::class)->execute($id, $data);
+    }
+
+    public function find(int $id)
+    {
+        return app(FindTranslationAction::class)->execute($id);
     }
 
     public function search(array $filters)
     {
-        return $this->repository->search($filters);
+        return app(TranslationSearchQuery::class)->execute($filters);
     }
 
-    public function export(string $locale): array
+    public function export(string $locale)
     {
-        $translations = $this->repository->export($locale);
-
-        $result = [];
-
-        foreach ($translations as $translation) {
-            data_set(
-                $result,
-                $translation['key'],   // ✅ array access
-                $translation['content']
-            );
-        }
-
-        return $result;
+        return app(ExportTranslationsAction::class)->execute($locale);
     }
 }
