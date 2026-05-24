@@ -29,9 +29,10 @@ return new class extends Migration
             $table->unique(['translation_key_id', 'locale_id']);
 
             $table->index(['locale_id', 'translation_key_id']);
-            $table->index('locale_id');
 
-            $table->fullText('content');
+            if (Schema::getConnection()->getDriverName() === 'mysql') {
+                $table->fullText('content');
+            }
         });
     }
 

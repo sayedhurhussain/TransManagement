@@ -24,16 +24,23 @@ class TranslationSearchQuery
             })
 
             ->when($filters['content'] ?? null, function ($q, $content) {
-                $q->whereRaw(
-                    "MATCH(translations.content) AGAINST (? IN NATURAL LANGUAGE MODE)",
-                    [$content]
-                );
+
+                $driver = $q->getConnection()->getDriverName();
+
+                if ($driver === 'mysql') {
+                    $q->whereRaw(
+                        "MATCH(translations.content) AGAINST (? IN NATURAL LANGUAGE MODE)",
+                        [$content]
+                    );
+                } else {
+                    $q->where('translations.content', 'like', "%{$content}%");
+                }
             })
 
             ->when($filters['tag'] ?? null, function ($q, $tag) {
                 $q->whereExists(function ($sub) use ($tag) {
                     $sub->select(DB::raw(1))
-                        ->from('translation_tags') // ✅ FIXED
+                        ->from('translation_tags')
                         ->join('tags', 'tags.id', '=', 'translation_tags.tag_id')
                         ->whereColumn('translation_tags.translation_key_id', 'translation_keys.id')
                         ->where('tags.name', $tag);
