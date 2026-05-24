@@ -40,11 +40,11 @@ class TranslationController extends Controller
     #[OA\RequestBody(
         required: true,
         content: new OA\JsonContent(
-            required: ["locale", "key", "value"],
+            required: ["locale", "key", "content"],
             properties: [
                 new OA\Property(property: "locale", type: "string", example: "en"),
                 new OA\Property(property: "key", type: "string", example: "auth.failed"),
-                new OA\Property(property: "value", type: "string", example: "These credentials do not match our records.")
+                new OA\Property(property: "content", type: "string", example: "These credentials do not match our records.")
             ]
         )
     )]
@@ -76,7 +76,7 @@ class TranslationController extends Controller
         required: true,
         content: new OA\JsonContent(
             properties: [
-                new OA\Property(property: "value", type: "string", example: "Updated translation text")
+                new OA\Property(property: "content", type: "string", example: "Updated translation text") // FIXED HERE
             ]
         )
     )]
@@ -122,7 +122,7 @@ class TranslationController extends Controller
     #[OA\Parameter(
         name: "query",
         in: "query",
-        description: "Search keyword for keys or values",
+        description: "Search keyword for keys or content",
         required: false,
         schema: new OA\Schema(type: "string")
     )]

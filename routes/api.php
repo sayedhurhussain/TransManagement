@@ -25,21 +25,21 @@ Route::prefix('auth')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
 
-    // CREATE
-    Route::post('/translations', [TranslationController::class, 'store']);
-
-    // UPDATE
-    Route::put('/translations/{id}', [TranslationController::class, 'update']);
-
-    // VIEW SINGLE
-    Route::get('/translations/{id}', [TranslationController::class, 'show']);
-
     // SEARCH
-    Route::get('/translations', [TranslationController::class, 'search']);
+    Route::get('/translations/search', [TranslationController::class, 'search']);
 
     // EXPORT
     Route::get('/translations/export/{locale}', [TranslationController::class, 'export']);
 
-    // AUTH
+    // VIEW SINGLE
+    Route::get('/translations/{id}', [TranslationController::class, 'show']);
+
+    // 4. CREATE
+    Route::post('/translations', [TranslationController::class, 'store']);
+
+    // 5. UPDATE
+    Route::put('/translations/{id}', [TranslationController::class, 'update']);
+
+    // LOGOUT
     Route::post('/auth/logout', [AuthController::class, 'logout']);
 });

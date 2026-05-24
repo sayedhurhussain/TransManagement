@@ -192,7 +192,7 @@
                                 "required": [
                                     "locale",
                                     "key",
-                                    "value"
+                                    "content"
                                 ],
                                 "properties": {
                                     "locale": {
@@ -203,7 +203,7 @@
                                         "type": "string",
                                         "example": "auth.failed"
                                     },
-                                    "value": {
+                                    "content": {
                                         "type": "string",
                                         "example": "These credentials do not match our records."
                                     }
@@ -289,7 +289,7 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
-                                    "value": {
+                                    "content": {
                                         "type": "string",
                                         "example": "Updated translation text"
                                     }
@@ -328,7 +328,7 @@
                     {
                         "name": "query",
                         "in": "query",
-                        "description": "Search keyword for keys or values",
+                        "description": "Search keyword for keys or content",
                         "required": false,
                         "schema": {
                             "type": "string"
