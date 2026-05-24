@@ -13,18 +13,14 @@ class TranslationPerformanceTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_export_endpoint_performance()
+    private function seedTranslations(int $count = 1000)
     {
-        $user = User::factory()->create();
-
-        $this->actingAs($user, 'sanctum');
-
         $locale = Locale::create([
             'code' => 'en',
             'name' => 'English'
         ]);
 
-        for ($i = 1; $i <= 300; $i++) {
+        for ($i = 1; $i <= $count; $i++) {
             $key = TranslationKey::create([
                 'key' => "key_$i"
             ]);
@@ -32,9 +28,19 @@ class TranslationPerformanceTest extends TestCase
             Translation::create([
                 'translation_key_id' => $key->id,
                 'locale_id' => $locale->id,
-                'content' => "translation $i"
+                'content' => "sample translation text $i login"
             ]);
         }
+
+        return $locale;
+    }
+
+    public function test_export_endpoint_performance()
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user, 'sanctum');
+
+        $locale = $this->seedTranslations(300);
 
         $start = hrtime(true);
 
@@ -44,26 +50,21 @@ class TranslationPerformanceTest extends TestCase
 
         $response->assertStatus(200);
 
-        $this->assertLessThan(500, $durationMs);
+        $this->assertIsArray($response->json());
+
+        $this->assertLessThan(
+            500,
+            $durationMs,
+            "Export exceeded 500ms"
+        );
     }
 
     public function test_search_endpoint_performance()
     {
         $user = User::factory()->create();
+        $this->actingAs($user, 'sanctum');
 
-        $this->actingAs($user, 'sanctum'); // ✅ FIX HERE
-
-        $locale = Locale::create(['code' => 'en', 'name' => 'English']);
-
-        for ($i = 1; $i <= 1000; $i++) {
-            $key = TranslationKey::create(['key' => "key_$i"]);
-
-            Translation::create([
-                'translation_key_id' => $key->id,
-                'locale_id' => $locale->id,
-                'content' => "login text $i"
-            ]);
-        }
+        $this->seedTranslations(1000);
 
         $start = hrtime(true);
 
@@ -72,6 +73,11 @@ class TranslationPerformanceTest extends TestCase
         $durationMs = (hrtime(true) - $start) / 1e6;
 
         $response->assertStatus(200);
+
+        $response->assertJsonStructure([
+            'data',
+            'links',
+        ]);
 
         $this->assertLessThan(
             200,
